@@ -65,7 +65,126 @@ footer{font:10px Arial;letter-spacing:2px;color:#b28a88;margin-top:28px}
   .bouquet-tile p{font-size:11px;line-height:1.45;margin:2px 2px 4px}
   .bouquet-intro{font-size:13px;margin:6px auto 10px}
 }
- .gallery .memory-featured{grid-column:1/-1;justify-self:center;width:min(100%,320px)} .gallery .memory-featured img{height:auto;max-height:430px;object-fit:contain} </style></head><body><main><section aria-live="polite" class="card">
+ .gallery .memory-featured{grid-column:1/-1;justify-self:center;width:min(100%,320px)} .gallery .memory-featured img{height:auto;max-height:430px;object-fit:contain} </style></head><body class="password-locked">
+<div id="passwordGate" class="password-gate">
+  <div class="gate-glow gate-glow-one"></div>
+  <div class="gate-glow gate-glow-two"></div>
+  <div class="gate-petal petal-one">✿</div>
+  <div class="gate-petal petal-two">✧</div>
+  <div class="gate-petal petal-three">♡</div>
+
+  <form id="passwordForm" class="password-card" autocomplete="off">
+    <div class="gate-topline"><span></span> A LITTLE NOTE FOR YOU <span></span></div>
+    <div class="gate-emblem" aria-hidden="true">
+      <span class="emblem-sparkle sparkle-left">✧</span>
+      <span class="emblem-heart">♡</span>
+      <span class="emblem-sparkle sparkle-right">✧</span>
+    </div>
+
+    <p class="password-kicker">To someone truly special</p>
+    <h1 class="password-title">A little world<br><em>made just for you</em></h1>
+    <div class="gate-divider"><span>❦</span></div>
+
+    <p class="password-copy">
+      Some people make life brighter just by being in it.
+      This little surprise is for one of those people —
+      filled with love, memories, and a few things from the heart.
+    </p>
+    <p class="password-invite">If you know our little secret, the door is yours to open.</p>
+
+    <label class="password-label" for="pagePassword">OUR LITTLE SECRET</label>
+    <div class="password-input-wrap">
+      <span class="input-lock" aria-hidden="true">♡</span>
+      <input id="pagePassword" class="password-input" type="password"
+             placeholder="Enter the special password"
+             autocomplete="current-password" required />
+    </div>
+    <button class="password-button" type="submit">
+      <span>Open your surprise</span><span class="button-heart" aria-hidden="true">♥</span>
+    </button>
+    <p id="passwordError" class="password-error" role="alert" aria-live="polite"></p>
+    <div class="password-footnote">A moment made with love <span>♥</span></div>
+  </form>
+</div>
+<style>
+.password-gate {
+  min-height: 100svh; width: 100%; position: relative; isolation: isolate;
+  overflow: hidden; display: flex; align-items: center; justify-content: center;
+  padding: 28px 18px; background:
+    radial-gradient(ellipse at 15% 12%, #fffdf8 0, transparent 38%),
+    radial-gradient(ellipse at 90% 88%, #f5d9dc 0, transparent 42%),
+    linear-gradient(135deg,#fffaf4 0%,#f9e9e6 48%,#f8eee5 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.password-gate::before, .password-gate::after {
+  content:""; position:absolute; z-index:-1; border:1px solid #d7b1a766;
+  border-radius:50%; width:min(78vw,650px); aspect-ratio:1;
+}
+.password-gate::before { transform:translate(-34%,25%); }
+.password-gate::after { transform:translate(45%,-32%); width:min(60vw,470px); }
+.gate-glow { position:absolute; z-index:-1; width:220px; height:220px; border-radius:50%; filter:blur(50px); opacity:.45; }
+.gate-glow-one { background:#f3c7ce; top:5%; left:4%; }
+.gate-glow-two { background:#e9d4b6; bottom:3%; right:5%; }
+.gate-petal { position:absolute; color:#bd7e89; opacity:.55; font-size:27px; }
+.petal-one { top:13%; right:13%; transform:rotate(18deg); }
+.petal-two { bottom:15%; left:12%; font-size:34px; }
+.petal-three { top:24%; left:8%; font-size:25px; }
+.password-card {
+  width:min(100%,470px); position:relative; padding:clamp(28px,6vw,48px) clamp(22px,6vw,48px) 30px;
+  text-align:center; border:1px solid #e9d2ca; border-radius:30px;
+  background:linear-gradient(155deg,rgba(255,255,252,.96),rgba(255,248,244,.94));
+  box-shadow:0 28px 80px #89535b20, 0 4px 16px #89535b0d;
+  backdrop-filter:blur(8px);
+}
+.gate-topline { display:flex; align-items:center; justify-content:center; gap:11px; color:#b27b7d; font:9px Arial,sans-serif; letter-spacing:3px; }
+.gate-topline span { width:23px; height:1px; background:#d9b7ac; }
+.gate-emblem { width:76px; height:76px; margin:25px auto 17px; position:relative; display:grid; place-items:center; border:1px solid #e8cfc8; border-radius:50%; background:linear-gradient(145deg,#fff8f3,#f8e5e3); box-shadow:0 8px 22px #b8758020; }
+.emblem-heart { color:#b86c7b; font-size:42px; line-height:1; text-shadow:0 4px 12px #c47c8c35; }
+.emblem-sparkle { position:absolute; color:#c49a6b; font-size:19px; }
+.sparkle-left { left:-13px; top:8px; }.sparkle-right { right:-13px; bottom:7px; }
+.password-kicker { margin:0 auto 10px; color:#b16e7b; font:10px Arial,sans-serif; letter-spacing:2.6px; text-transform:uppercase; }
+.password-title { margin:0; color:#68434b; font-size:clamp(32px,8vw,43px); line-height:1.13; font-weight:400; letter-spacing:-.8px; }
+.password-title em { color:#b56e7c; font-weight:400; }
+.gate-divider { display:flex; align-items:center; justify-content:center; gap:12px; margin:20px auto 17px; color:#bd8e78; }
+.gate-divider::before,.gate-divider::after { content:""; width:52px; height:1px; background:#e4cfc5; }
+.gate-divider span { font-size:18px; }
+.password-copy { max-width:340px; margin:0 auto; color:#80666a; font-size:15px; line-height:1.75; }
+.password-invite { margin:13px auto 25px; color:#a56b75; font-size:13px; font-style:italic; line-height:1.6; }
+.password-label { display:block; margin:0 0 9px 4px; text-align:left; color:#9c6d70; font:9px Arial,sans-serif; letter-spacing:2px; }
+.password-input-wrap { position:relative; }
+.input-lock { position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#bd8790; font-size:19px; pointer-events:none; }
+.password-input {
+  display:block; width:100%; min-height:52px; padding:14px 16px 14px 45px;
+  border:1px solid #e4c9c6; border-radius:14px; background:#fffdfb;
+  color:#63474d; font:14px Arial,sans-serif; outline:none; transition:box-shadow .2s,border-color .2s;
+}
+.password-input::placeholder { color:#c2a8a8; }
+.password-input:focus { border-color:#c27c89; box-shadow:0 0 0 4px #c27c891c; }
+.password-button {
+  width:100%; min-height:53px; display:flex; align-items:center; justify-content:center; gap:12px;
+  margin:14px 0 0; padding:14px 22px; border:0; border-radius:999px;
+  background:linear-gradient(110deg,#c98791,#ad6274 60%,#985467); color:#fffaf8;
+  font:14px Arial,sans-serif; letter-spacing:.3px; cursor:pointer;
+  box-shadow:0 9px 22px #a75e702b; transition:transform .2s,box-shadow .2s;
+}
+.password-button:hover { transform:translateY(-2px); box-shadow:0 13px 26px #a75e7038; }
+.password-button:focus-visible { outline:3px solid #d8a6ad; outline-offset:4px; }
+.button-heart { font-size:13px; color:#ffe6e6; }
+.password-error { min-height:18px; margin:10px 0 0; color:#a34458; font:12px Arial,sans-serif; }
+.password-footnote { margin:18px auto 0; color:#b28c89; font:9px Arial,sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+.password-footnote span { color:#c17b88; margin-left:4px; }
+body.password-locked main { display:none; }
+@media(max-width:420px) {
+  .password-card { border-radius:24px; }
+  .password-copy { font-size:14px; }
+  .gate-petal { opacity:.35; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .gate-emblem { animation:soft-float 4s ease-in-out infinite; }
+  @keyframes soft-float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+}
+</style>
+<main><section aria-live="polite" class="card">
 <div id="welcome"><div class="flower">🌷 ✿ 🌷</div><div class="kicker">A little something made with love</div>
 <h1>Hey, Nanna!</h1><p>Today is all about you. I made a little corner of the internet just for you… filled with memories, wishes and a whole lot of love.</p>
 <div class="line"></div><div class="small">OPEN YOUR LITTLE SURPRISE</div><button onclick="startSurprise()">Tap for love ♥</button></div>
@@ -189,4 +308,26 @@ function startSurprise(){
 }
 function show(id){['welcome','letter','photos','bouquet','final'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='photos'||id==='bouquet'||id==='final')hearts()}
 function hearts(){for(let i=0;i<9;i++){let e=document.createElement('span');e.textContent=['♥','♡','✿'][i%3];e.style.cssText=`position:fixed;bottom:-25px;left:${Math.random()*100}vw;color:#d88999;font-size:${14+Math.random()*16}px;pointer-events:none;animation:rise ${4+Math.random()*3}s linear forwards;z-index:3`;document.body.append(e);setTimeout(()=>e.remove(),7500)}}
-const style=document.createElement('style');style.textContent='@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}';document.head.append(style);</script></body></html>
+const style=document.createElement('style');style.textContent='@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}';document.head.append(style);</script>
+<script>
+(function () {
+  const correctPassword = "Adira1430";
+  const gate = document.getElementById("passwordGate");
+  const form = document.getElementById("passwordForm");
+  const input = document.getElementById("pagePassword");
+  const error = document.getElementById("passwordError");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (input.value === correctPassword) {
+      document.body.classList.remove("password-locked");
+      gate.remove();
+    } else {
+      error.textContent = "That password isn't correct. Please try again.";
+      input.value = "";
+      input.focus();
+    }
+  });
+})();
+</script>
+</body></html>
